@@ -1,1 +1,1 @@
-int command(const char *allTokens);
+int command(char **args);

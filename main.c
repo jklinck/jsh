@@ -7,6 +7,19 @@
 
 int main(int arg, char *argv[]){
 
+    printf("\n\n\n");
+    printf("      #############         ############         #            #\n");
+    printf("            #              #                     #            #\n");
+    printf("            #              #                     #            #\n");
+    printf("            #              #                     #            #\n");
+    printf("            #              #                     #            #\n");
+    printf("            #               ############         ##############\n");
+    printf("            #                           #        #            #\n");
+    printf("     #      #                           #        #            #\n");
+    printf("     #      #                           #        #            #\n");
+    printf("     #      #                           #        #            #\n");
+    printf("      #####                 ############         #            #\n\n\n");
+
     while(1){   
         // for getline
         char *line = NULL; 
@@ -15,15 +28,19 @@ int main(int arg, char *argv[]){
         
         // for collecting tokens generated from getline
         char *token;
-        const char *allTokens[11] = {0};
+        char *allTokens[11] = {0};
         int i = 0; // to create a stopping point for allTokens
 
         char s[100];
-        // printf("%s: ", getcwd(s, 100));
         printf("jsh ~ %% ");
         userInput = getline(&line, &linecap, stdin);
+        if(userInput == -1){
+            free(line);
+            break;
+        }
         char *backup = line;
-        token = strsep(&line, " \n"); // this clears line, that's why we need backup
+        // this clears line, that's why we need backup
+        token = strsep(&line, " \n"); 
 
         while(token != NULL){
             if(token[0] != '\0' && i < 10){
@@ -41,12 +58,13 @@ int main(int arg, char *argv[]){
             continue;
         }
 
-        int input = command(*allTokens);
+        int input = command(allTokens);
+        if(input == 2){
+            chdir(allTokens[1]);
+        }
+        free(backup);
         if(input == 1){
             break;
-        }
-        else if(input == 2){
-            chdir(allTokens[1]);
         }
     } // end while loop and exit program
 
